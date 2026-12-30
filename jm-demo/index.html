@@ -686,7 +686,7 @@ document.querySelectorAll('.thumb').forEach((t,i)=>{t.insertAdjacentHTML('afterb
 document.querySelectorAll('.voice .play').forEach(b=>b.title='语音记录波形预览');
 // Discard V2 copy overrides whose wording may conflict with the supplied script.
 
-cue(location.hash==='#shop'?3:location.hash==='#p3'?4:location.hash==='#p4'?5:1);
+const startHash=location.hash; if(!/^#p[25678]$/.test(startHash))cue(location.hash==='#shop'?3:location.hash==='#p3'?4:location.hash==='#p4'?5:1);
 </script>
 <style>
 #chatArchive{margin-top:26px;border-top:1px solid #ffffff30;padding-top:24px}.chat-layout{display:grid;grid-template-columns:180px 1fr;min-height:440px}.chat-days{border-right:1px solid #ffffff25;padding-right:18px}.chat-days button{display:block;width:100%;text-align:left;color:white;background:transparent;border:0;padding:16px 12px;border-radius:12px}.chat-days button.selected{background:#ffffff26}.chat-days small{display:block;color:var(--sub);margin-top:5px}.conversation{padding:0 24px;max-height:540px;overflow:auto}.chat-date{text-align:center;font-size:12px;color:var(--sub);margin:8px 0 24px}.message{display:flex;gap:12px;margin:18px 0;align-items:flex-start}.message.mine{flex-direction:row-reverse}.message-avatar{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:12px;background:#ffffff20;font-size:12px}.message-body{max-width:75%}.message-name{font-size:11px;color:var(--sub);margin:0 0 6px}.mine .message-name{text-align:right}.bubble{padding:13px 17px;background:#e3edf22b;border:1px solid #ffffff20;border-radius:4px 17px 17px;line-height:1.8;font-size:15px}.mine .bubble{background:#b5e6de40;border-radius:17px 4px 17px 17px}.test-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:24px}.test-status{min-height:230px;padding:28px;border:1px solid #ffffff30;border-radius:20px;background:#2334484d}.test-status h2{font-weight:400;font-size:26px;line-height:1.7;margin:22px 0}.test-status.failed{border-color:#ffb3a1aa;background:#66474735}.console{padding:20px;margin-top:20px;background:#1f2f425e;border-radius:16px;font-family:var(--mono);font-size:12px;line-height:2;white-space:pre-wrap;min-height:160px}.core-object{height:220px;display:grid;place-items:center;background:radial-gradient(ellipse,#b4cfdd35,transparent 65%)}.core-chip{width:160px;height:160px;border:12px ridge #8c9ca8;border-radius:16px;display:grid;place-items:center;transform:rotate(-12deg);background:linear-gradient(130deg,#738897,#293c50);box-shadow:0 22px 40px #17273855;font-size:23px;letter-spacing:3px}.supply-stop{font-size:27px;padding:18px 0;color:#ffd8c6}.recording-video{width:100%;max-height:440px;background:#182637;border-radius:16px}.recording-empty{height:230px;display:grid;place-items:center;color:var(--sub);border:1px dashed #ffffff40;border-radius:18px;margin:18px 0}body.capture .asset-controls{display:none}@media(max-width:900px){.chat-layout,.test-layout{grid-template-columns:1fr}.chat-days{display:flex;border:0;overflow:auto}.chat-days button{min-width:120px}.conversation{padding:10px 0}.message-body{max-width:82%}}
@@ -697,8 +697,8 @@ const archive = document.createElement('section');
 archive.id = 'chatArchive';
 archive.innerHTML = '<h3>聊天记录</h3><div class="chat-layout"><div class="chat-days" id="chatDays"></div><div class="conversation" id="conversation"></div></div>';
 document.querySelector('#p3 .record-overview').after(archive);
-document.querySelector('#p3 .tabs').remove();
-document.querySelectorAll('#p3 .tp').forEach(element => element.remove());
+
+document.querySelector('#p3 #t5').after(archive);
 const historyDays = [
  {date:'10月28日',subtitle:'下雨也要记得吃饭',messages:[['既明','07:12','外面下雨了，伞放在门边。'],['林知微','07:13','知道啦。你怎么又起这么早'],['既明','07:13','想先把早饭做好。粥还热着。'],['林知微','12:06','中午吃什么呀'],['既明','12:07','冰箱里有你昨天说想吃的番茄。煮面？'],['林知微','12:07','加两个蛋，我马上回来'],['既明','12:08','好，等你。']]},
  {date:'10月25日',subtitle:'旧书店见',messages:[['林知微','17:32','我好像又逛过头了'],['既明','17:33','还是上次那家旧书店吗？'],['林知微','17:33','嗯……买了三本。真的只有三本'],['既明','17:34','我到门口了。慢慢选。'],['林知微','17:34','那你进来帮我拿一下'],['既明','17:35','好。今晚想吃什么？'],['林知微','17:35','跟你一起吃就行']]},
@@ -783,5 +783,71 @@ fullscreenButton.addEventListener('click', async () => {
 });
 document.addEventListener('fullscreenchange', syncFullscreenButton);
 syncFullscreenButton();
-</script></body>
+</script><style>
+.jmplate{position:relative;background:#fff;color:#294259;border-radius:16px;overflow:hidden;text-align:center}
+.jmplate img{height:clamp(320px,47vh,560px);max-width:100%;object-fit:contain;vertical-align:middle}
+.jmplate span{position:absolute;font:13px var(--mono);left:5%;top:6%;text-align:left;line-height:2}
+.jmplate button{position:absolute;right:4%;bottom:5%;border:1px solid #c7d1db;background:#f2f6fa;color:#294259;padding:10px;border-radius:10px}
+#t4 article{background:#152f473d;padding:22px;border-radius:16px;line-height:1.95}
+#t4 h3{margin:0 0 12px}#t4 em{color:#ffcfad;font-style:normal}
+#p8 .stock{display:grid;grid-template-columns:repeat(auto-fit,minmax(214px,1fr));gap:16px}
+.stock button{background:#f8fafc;color:#25354b;border:none;border-radius:16px;overflow:hidden;padding:0;text-align:left;transition:transform .18s}
+.stock button:hover{transform:translateY(-4px)}
+.stock b,.stock small{display:block;padding:0 18px 16px}.stock b{font-size:17px;padding-top:14px}
+.stock small{color:#526579;font:13px var(--mono)}
+.stock i{display:block;height:clamp(126px,19vh,220px);background:white no-repeat}
+#product img{width:100%;max-height:42vh;object-fit:contain;background:white;border-radius:14px}
+#product strong{display:block;color:#ffd6bc;font-size:clamp(26px,3vw,44px);margin:28px 0}
+#verify{margin:auto;width:min(460px,92vw);border:1px solid #ffffff55;border-radius:22px;padding:32px;background:#30435a;color:white}
+#verify::backdrop{background:#07132599;backdrop-filter:blur(8px)}
+#verify input{width:100%;margin:22px 0 8px}#verify p{min-height:30px;color:#ffcfad}
+#runtimeLog{background:#0e151e;color:#d5e3ec;font:14px/1.85 Consolas,monospace;overflow:auto;max-height:36vh}
+#runtimeLog b{color:#ffab96}
+nav{overflow-y:auto}
+</style>
+<dialog id="verify"><form><h2>采购白名单企业认证代码</h2><input class="inp" aria-label="采购白名单企业认证代码" autocomplete="off" placeholder="请输入企业认证代码" maxlength="32"><p role="status"></p><div class="row"><button type="button" class="btn btn-g">取消</button><button class="btn btn-p">确认认证</button></div></form></dialog>
+<script>
+(()=>{
+const q=s=>document.querySelector(s)
+q('#p2 svg').outerHTML='<div class="jmplate"><img src="jm.jpg" alt="既明全身照"><span>JM-07<br>既明</span><button>查看结构图</button></div>'
+q('.jmplate button').onclick=e=>{let a=q('.jmplate img'),plan=a.getAttribute('src')==='jm.jpg';a.src=plan?'plan.png':'jm.jpg';a.alt=plan?'机械结构图':'既明全身照';q('.jmplate span').hidden=plan;e.target.textContent=plan?'查看外观':'查看结构图'}
+q('[data-t=t4]').textContent='开发者个人档案'
+q('#t4').innerHTML=`<div class="grid g2"><article><h3>01　身份与资质</h3>林知微　 /　DEV-2041-0716<br>备案项目　JM-07 仿生交互系统<br>专业方向　人机交互与运动控制<br>开发者资质　有效 → <em>已失效</em></article>
+<article><h3>02　设备主体</h3>既明　 /　初次开口时问天亮了没有，取名「既明」。<br>B-01 原型 → B-02 关节改型 → B-03 现用<br>左手指关节校准 · 右手腕关节更换<br>耳部三点标记　无功能，仅作标识</article>
+<article><h3>03　研发日志 · 最新在前</h3>10.28　「我的电池健康度只剩 3% 了。」<br>08.12　给他纹了三个点。没什么含义。<br>03.19　第一次站起来，跌倒了，灯闪了一下。<br>03.16　第一次开口。「天亮了吗？」</article>
+<article><h3>04　交互记录 · 判定依据</h3>触发词　「我在」<br>日均陪伴　6 小时 12 分钟<br>最近一次睡前对话　47 分钟<br>系统情感标签　<em>依恋度高　独占性</em></article></div>`+q('#t4').innerHTML
+pages.push('p8')
+q('main').insertAdjacentHTML('beforeend','<section class="page" id="p8"><div class="crumb">北岸供应平台 / 研发物料</div><h1>零部件采购</h1><p class="lead">仿生材料与机械组件　 /　个人账户 · 林知微</p><div class="stock"></div><div id="product" hidden></div></section>')
+q('nav [data-p=p6]').insertAdjacentHTML('beforebegin','<a href="#p8" data-p="p8">零部件采购</a>')
+const items=[['前臂驱动组件','F-08','0% 8%'],['五指机械手','H-02','35% 4%'],['仿真皮肤硅胶材料','SK-07'],['颈部连接组件','N-04','100% 0%'],['踝关节总成','L-04','0% 100%'],['膝关节阻尼器','K-06','48% 100%'],['肩关节伺服组件','J-12','100% 100%'],['大腿支撑骨架','L-02','65% 3%']]
+const stock=q('.stock'),detail=q('#product'),dlg=q('#verify')
+function list(){stock.style.display='';detail.hidden=true;q('main').scrollTop=0}
+items.forEach(([name,id,pos])=>{
+let b=document.createElement('button')
+b.innerHTML=`<i style="background-image:url(${pos?'parts':'skin'}.jpg);background-size:${pos?'315% auto':'contain'};background-position:${pos||'center'}"></i><b>${name}</b><small>${id}　 /　${pos?'机械组件':'仿生材料'}</small>`
+stock.append(b)
+b.onclick=()=>{stock.style.display='none';detail.hidden=false;q('main').scrollTop=0
+detail.innerHTML=`<button class="btn btn-g">← 返回采购列表</button><div class="grid g2" style="margin-top:18px"><div class="card"><img alt="${name}" src="${pos?'parts':'skin'}.jpg"></div><div class="card"><p class="mono">${id}　 /　北岸供应平台</p><h2>${name}</h2><strong>停止个人供应</strong><p>仅向采购白名单内的认证企业供应。</p><br><button class="btn btn-p">立即下单</button></div></div>${pos?'':'<div class="card" style="margin-top:20px"><h3>仿生覆层应用部位</h3><img src="parts.jpg" alt="关节覆层示意"></div>'}`
+q('#product button').onclick=list;q('#product .btn-p').onclick=()=>{q('#verify input').value='';q('#verify p').textContent='';dlg.showModal()}}
+})
+q('#verify button').onclick=()=>dlg.close()
+q('#verify form').onsubmit=e=>{e.preventDefault();q('#verify p').textContent=q('#verify input').value.trim()?'认证未通过，无法下单':'请输入企业认证代码'}
+q('#shotCues').insertAdjacentHTML('beforeend','<button data-cue="9">9 零部件采购</button>')
+const purchase=()=>{list();cue(9)}
+q('[data-cue="9"]').onclick=purchase
+window.addEventListener('keydown',e=>{if(dlg.open){e.stopImmediatePropagation();return}if(e.key==='9'&&!e.target.matches('input,textarea,select,[contenteditable=true]'))purchase()},true)
+window.addEventListener('hashchange',()=>{dlg.close();if(location.hash==='#p8')list()})
+let timer
+q('#runTest').onclick=()=>{
+clearInterval(timer)
+const log=q('#runtimeLog'),st=q('#runtimeStatus')
+st.classList.remove('failed');st.innerHTML='<h2>正在检查核心运行环境…</h2>'
+log.textContent='JM-07 > runtime --boot　 /　'+q('#runtimeConfig').value+'\n'
+let lines=['[INIT] 读卡器连接正常','[ OK ] 已挂载外部存储卡','[LOAD] 读取本地配置','[ SYS] 新系统覆盖中…','[SCAN] 查找核心设备 JM-C03','[FAIL] 未检测到核心设备','[FAIL] 缺少兼容核心运行环境','[STOP] 无法启动，无法激活']
+timer=setInterval(()=>{const line=lines.shift(),el=document.createElement(lines.length<3?'b':'span');el.textContent=line+'\n';log.append(el);log.scrollTop=log.scrollHeight
+if(!lines.length){clearInterval(timer);st.classList.add('failed');st.innerHTML='<span class="tag t-warn">运行失败</span><h2>缺少兼容核心运行环境</h2>未检测到核心设备，无法启动，无法激活。';q('#runTest').textContent='重新运行'}},380)
+}
+})()
+</script>
+<script>route()</script></body>
 </html>
