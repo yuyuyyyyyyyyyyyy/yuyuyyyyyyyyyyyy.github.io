@@ -347,7 +347,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #fff;
 </style><style>[hidden]{display:none!important}</style><style>
 #p4 .final-rule{container-type:inline-size}
 #p4 .final-rule h2{max-width:none;font-size:clamp(16px,3.95cqi,38px);letter-spacing:0;text-wrap:balance;line-height:1.5}
-#p8 .stock{padding-bottom:142px}
+#p8 .stock{padding-bottom:142px}#p8 .stock button{display:flex;flex-direction:column;align-items:stretch}#p8 .stock small{margin-top:auto}#p8 .stock b{text-wrap:balance}
 @media(min-width:1350px){#p8 .stock{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
 </style></head>
 <body>
@@ -824,7 +824,7 @@ q('#t4').innerHTML=`<div class="grid g2"><article><h3>01　身份与资质</h3>�
 pages.push('p8')
 q('main').insertAdjacentHTML('beforeend','<section class="page" id="p8"><div class="crumb">北岸供应平台 / 研发物料</div><h1>零部件采购</h1><p class="lead">仿生材料与机械组件　 /　个人账户 · 林知微</p><div class="stock"></div><div id="product" hidden></div></section>')
 q('nav [data-p=p6]').insertAdjacentHTML('beforebegin','<a href="#p8" data-p="p8">零部件采购</a>')
-const items=[['前臂驱动组件','F-08','0% 8%'],['五指机械手','H-02','35% 4%'],['仿真皮肤硅胶材料','SK-07'],['颈部连接组件','N-04','100% 0%'],['踝关节总成','L-04','0% 100%'],['膝关节阻尼器','K-06','48% 100%'],['肩关节伺服组件','J-12','100% 100%'],['大腿支撑骨架','L-02','65% 3%']]
+const items=[['前臂驱动组件','F-08','0% 8%'],['半透明 TPE 软质手指皮肤','H-02',null,null,'tpe.png','仿生材料'],['仿真皮肤硅胶材料','SK-07'],['颈部连接组件','N-04','100% 0%'],['踝关节总成','L-04','0% 100%'],['膝关节阻尼器','K-06','48% 100%'],['肩关节伺服组件','J-12','100% 100%'],['DLP 弹性体打印仿生手 / 腿晶格模型','L-02',null,null,'dlp.png','晶格模型']]
 const stock=q('.stock'),detail=q('#product'),dlg=q('#verify')
 function list(){stock.style.display='';detail.hidden=true;q('main').scrollTop=0}
 items.push(
@@ -835,14 +835,15 @@ items.push(
  ['柔性脊柱总成','S-11','modules',[933,598,229,338]],
  ['髋部承力框架','P-16','anatomy',[464,530,330,185]],
  ['指节连接套件','H-05','modules',[1319,305,350,296]])
-items.forEach(([name,id,pos,box])=>{
+items.forEach(([name,id,pos,box,image,category])=>{
+const src=image||(pos?'parts.jpg':'skin.jpg')
 const picture=box?`<svg role="img" aria-label="${name}" viewBox="${box.join(' ')}" style="display:block;width:100%;height:100%;background:#eee;overflow:hidden"><svg x="${box[0]}" y="${box[1]}" width="${box[2]}" height="${box[3]}" viewBox="${box.join(' ')}" overflow="hidden"><image href="${pos}.jpg" width="${pos==='port'?1003:1672}" height="${pos==='port'?698:941}"/></svg></svg>`:''
 
 let b=document.createElement('button')
-b.innerHTML=`<i style="background-image:url(${pos?'parts':'skin'}.jpg);background-size:${pos?'315% auto':'contain'};background-position:${pos||'center'}"></i><b>${name}</b><small>${id}　 /　${pos?'机械组件':'仿生材料'}</small>`
+b.innerHTML=`<i style="background-image:url(${src});background-size:${pos?'315% auto':image==='tpe.png'?'cover':'contain'};background-position:${pos||'center'}"></i><b>${name}</b><small>${id}　 /　${category||(pos?'机械组件':'仿生材料')}</small>`
 if(box)b.querySelector('i').outerHTML='<i>'+picture+'</i>';stock.append(b)
 b.onclick=()=>{stock.style.display='none';detail.hidden=false;q('main').scrollTop=0
-detail.innerHTML=`<button class="btn btn-g">← 返回采购列表</button><div class="grid g2" style="margin-top:18px"><div class="card"><img alt="${name}" src="${pos?'parts':'skin'}.jpg"></div><div class="card"><p class="mono">${id}　 /　北岸供应平台</p><h2>${name}</h2><strong>停止个人供应</strong><p>仅向采购白名单内的认证企业供应。</p><br><button class="btn btn-p">立即下单</button></div></div>${pos?'':'<div class="card" style="margin-top:20px"><h3>仿生覆层应用部位</h3><img src="parts.jpg" alt="关节覆层示意"></div>'}`
+detail.innerHTML=`<button class="btn btn-g">← 返回采购列表</button><div class="grid g2" style="margin-top:18px"><div class="card"><img alt="${name}" src="${src}"></div><div class="card"><p class="mono">${id}　 /　北岸供应平台</p><h2>${name}</h2><strong>停止个人供应</strong><p>仅向采购白名单内的认证企业供应。</p><br><button class="btn btn-p">立即下单</button></div></div>${pos||image?'':'<div class="card" style="margin-top:20px"><h3>仿生覆层应用部位</h3><img src="parts.jpg" alt="关节覆层示意"></div>'}`
 if(box)q('#product img').outerHTML='<div style="height:39vh;border-radius:14px;overflow:hidden">'+picture+'</div>';q('#product button').onclick=list;q('#product .btn-p').onclick=()=>{q('#verify input').value='';q('#verify p').textContent='';dlg.showModal()}}
 })
 q('#verify button').onclick=()=>dlg.close()
